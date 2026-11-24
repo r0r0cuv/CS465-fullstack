@@ -1,16 +1,25 @@
-
 /* GET travel view */
-const fs = require('fs');
 
-const travel = (req, res) => {
-    const trips = JSON.parse(
-        fs.readFileSync('./data/trips.json', 'utf8')
-    );
+const tripsEndpoint = 'http://localhost:3000/api/trips';
 
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+const travel = async (req, res, next) => {
+    try {
+        const response = await fetch(tripsEndpoint);
+
+        if (!response.ok) {
+            throw new Error(`API error: ${response.status}`);
+        }
+
+        const trips = await response.json();
+
+        res.render('travel', {
+            title: 'Travlr Getaways',
+            trips: trips
+        });
+
+    } catch (err) {
+        next(err);
+    }
 };
 
 module.exports = {

@@ -1,6 +1,6 @@
 
 const mongoose = require('mongoose');
-const Trip = require('./app_server/models/travlr');
+const Trip = require('./app_api/models/travlr');
 const trips = require('./data/trips.json');
 
 const dbURI = 'mongodb://127.0.0.1/travlr';
