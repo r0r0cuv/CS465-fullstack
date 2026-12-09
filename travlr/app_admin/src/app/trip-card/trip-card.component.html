@@ -32,7 +32,7 @@
 
   </div>
 
-  <div class="card-footer">
+  <div class="card-footer" *ngIf="isLoggedIn()">
     <button
       class="btn btn-primary"
       [routerLink]="['/edit-trip', trip.code]">

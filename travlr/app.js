@@ -1,3 +1,6 @@
+const passport = require('passport');
+require('dotenv').config();
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -7,6 +10,7 @@ var logger = require('morgan');
 const cors = require('cors');
 
 require('./app_api/models/db');
+require('./app_api/config/passport');
 
 
 
@@ -34,7 +38,9 @@ app.set('view options', { layout: 'layouts/layout' });
 
 app.use(logger('dev'));
 app.use(express.json());
+
 app.use(express.urlencoded({ extended: false }));
+app.use(passport.initialize());
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 

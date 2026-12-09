@@ -40,3 +40,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Protect sensitive environment variables
+.env
+.env.*
+!.env.example
